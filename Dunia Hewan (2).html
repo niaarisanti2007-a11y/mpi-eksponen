@@ -1,0 +1,656 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dunia Hewan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: sticky tab bar over three views (kenali, pengelompokan, kuis); cards on a soft mint ground, big friendly type for SD. */
+:root{
+  --bg:#F2F8F3; --surface:#FFFFFF; --fg:#17301F; --muted:#4F6656; --line:#D3E3D7;
+  --green:#2E7D4F; --sun:#F2A900; --coral:#E0522D; --sky:#2F7FC1;
+  --on-accent:#FFFFFF; --sun-ink:#3A2A00;
+  --font-display:'Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1B14; --surface:#18271E; --fg:#E8F3EA; --muted:#9DB8A5; --line:#2A4032;
+    --green:#5CC183; --sun:#F6BE3A; --coral:#F07E5C; --sky:#6DB2EE; --on-accent:#0B1A11; --sun-ink:#2B1F00;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1B14; --surface:#18271E; --fg:#E8F3EA; --muted:#9DB8A5; --line:#2A4032;
+  --green:#5CC183; --sun:#F6BE3A; --coral:#F07E5C; --sky:#6DB2EE; --on-accent:#0B1A11; --sun-ink:#2B1F00;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+header.top{padding-top:28px;padding-bottom:8px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top .mark{font-size:44px;line-height:1}
+header.top h1{font-size:clamp(30px,6vw,46px);font-weight:800;color:var(--green)}
+header.top p{margin:2px 0 0;color:var(--muted);font-weight:600;min-width:0}
+header.top .ttl{min-width:0;flex:1 1 260px}
+header.top .eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+header.top .sub{font-family:var(--font-display);font-size:clamp(17px,3.4vw,22px);font-weight:700;color:var(--fg);line-height:1.25;text-wrap:balance}
+header.top .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+header.top .facts span{font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green);border:2px solid color-mix(in srgb,var(--green) 35%,var(--surface))}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:10px 0;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:8px 18px;font-weight:800;font-family:var(--font-display);font-size:17px}
+nav.tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+
+.view{padding-top:14px}
+.lead{max-width:62ch;color:var(--muted);font-weight:600;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card .pic{height:150px;border-radius:14px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.card .pic svg{height:136px;width:auto;max-width:100%}
+.mini{display:inline-flex;width:30px;height:30px}
+.mini svg{width:30px;height:30px}
+.card h3{font-size:26px;font-weight:800}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--c);color:var(--on-accent)}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.card dd{margin:0}
+.card details{border-top:2px dashed var(--line);padding-top:10px}
+.card summary{cursor:pointer;font-weight:800;color:var(--c);list-style:none;display:flex;align-items:center;gap:8px}
+.card summary::-webkit-details-marker{display:none}
+.card summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--on-accent);font-weight:800;line-height:1}
+.card details[open] summary::before{content:"\2212"}
+.card details dl{margin-top:12px}
+.intro{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px;max-width:760px}
+.intro h2{font-size:24px;font-weight:800;color:var(--green)}
+.intro p{margin:6px 0 8px}
+.intro ul{margin:0;padding-left:20px;display:grid;gap:2px}
+
+/* pengelompokan */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.seg button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 14px;font-weight:800}
+.seg button[aria-selected="true"]{background:var(--sky);border-color:var(--sky);color:var(--on-accent)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.group{border-radius:18px;padding:16px;background:color-mix(in srgb,var(--c) 13%,var(--surface));border:2px solid color-mix(in srgb,var(--c) 45%,var(--surface));min-width:0}
+.group h3{font-size:24px;font-weight:800;color:var(--c)}
+.group p{margin:4px 0 12px;color:var(--fg)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.note{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--surface);border:2px dashed var(--line);color:var(--muted);font-weight:600}
+
+/* kotak tiap menu */
+.view.boxed{padding:0 16px 20px;border:3px solid var(--bc);border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--bc) 6%,var(--bg))}
+.view.boxed::before{content:attr(data-title);display:block;margin:0 -16px 16px;padding:10px 18px;background:var(--bc);color:var(--bt,var(--on-accent));font-family:var(--font-display);font-size:clamp(22px,4.5vw,28px);font-weight:800;line-height:1.2}
+
+/* beranda */
+.hero-card{background:var(--green);color:var(--on-accent);border-radius:24px;padding:24px 20px 28px;text-align:center;display:grid;gap:10px;justify-items:center}
+.hero-card h2{font-size:clamp(28px,6vw,42px);font-weight:800;color:var(--on-accent)}
+.hero-card p{margin:0;max-width:46ch;font-weight:700;opacity:.95}
+.parade{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:6px}
+.parade span{width:64px;height:64px;border-radius:18px;background:var(--surface);display:grid;place-items:center}
+.parade svg{width:52px;height:52px}
+.play{margin-top:8px;border:0;border-radius:999px;background:var(--sun);color:var(--sun-ink);font-family:var(--font-display);font-weight:800;font-size:clamp(22px,5vw,28px);padding:12px 40px;box-shadow:0 5px 0 color-mix(in srgb,var(--sun) 55%,#000)}
+.play:hover{transform:translateY(-1px)}
+.play:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--sun) 55%,#000)}
+.menu-title{font-size:22px;font-weight:800;margin:22px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.tile{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:6px;justify-items:start;min-width:0}
+.tile:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.tile .ti{width:72px;height:72px;border-radius:16px;background:color-mix(in srgb,var(--c) 18%,var(--surface));display:grid;place-items:center}
+.tile .ti svg{width:60px;height:60px}
+.tile b{font-family:var(--font-display);font-size:22px;color:var(--c)}
+.tile small{font-size:14px;font-weight:600;color:var(--muted)}
+
+/* cara pakai */
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.gcard{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.gcard.alt{background:color-mix(in srgb,var(--sky) 10%,var(--surface));border-color:color-mix(in srgb,var(--sky) 40%,var(--surface))}
+.gcard h2{font-size:26px;font-weight:800;color:var(--green);margin-bottom:10px}
+.gcard.alt h2{color:var(--sky)}
+.steps{list-style:none;counter-reset:s;margin:0 0 16px;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--on-accent);font-family:var(--font-display);font-weight:800;display:grid;place-items:center}
+.tips{margin:0;padding-left:20px;display:grid;gap:12px}
+.gcard .next{margin-top:0}
+
+/* kuis */
+.quiz{max-width:720px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;font-weight:800;color:var(--muted);margin-bottom:12px}
+.q{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:18px}
+.q h2{font-size:clamp(22px,4.5vw,28px);font-weight:700;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font-weight:700;display:flex;gap:12px;align-items:center}
+.opt .l{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800}
+.opt:not([disabled]):hover{border-color:var(--sky)}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--surface))}
+.opt.ok .l{background:var(--green);color:var(--on-accent)}
+.opt.no{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 16%,var(--surface))}
+.opt.no .l{background:var(--coral);color:var(--on-accent)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;font-weight:600;background:color-mix(in srgb,var(--sun) 20%,var(--surface))}
+.fb b{font-family:var(--font-display);font-size:19px}
+.next{margin-top:14px;border:0;background:var(--green);color:var(--on-accent);border-radius:12px;padding:10px 22px;font-weight:800;font-size:17px}
+.result{text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:28px 18px}
+.result .score{font-family:var(--font-display);font-weight:800;font-size:72px;line-height:1;color:var(--green)}
+.result .stars{font-size:34px;margin:8px 0;color:var(--sun);letter-spacing:4px}
+.result ul{text-align:left;max-width:520px;margin:14px auto;padding-left:20px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><g fill="var(--green)"><ellipse cx="24" cy="32" rx="11" ry="9"/><ellipse cx="10" cy="22" rx="4.6" ry="6" transform="rotate(-18 10 22)"/><ellipse cx="19" cy="12" rx="4.6" ry="6.4"/><ellipse cx="29" cy="12" rx="4.6" ry="6.4"/><ellipse cx="38" cy="22" rx="4.6" ry="6" transform="rotate(18 38 22)"/></g></svg></div>
+    <div class="ttl">
+      <div class="eyebrow">Media Pembelajaran Digital Interaktif</div>
+      <h1>Dunia Hewan</h1>
+      <p class="sub">Mengenal Ciri-ciri, Tempat Hidup, Makanan, dan Pengelompokan Hewan</p>
+      <div class="facts"><span>24 hewan</span><span>Materi tambahan</span><span>Kuis 10 soal</span><span>Untuk siswa SD</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Menu belajar">
+    <button role="tab" id="t-mulai" data-v="mulai" aria-selected="false">Beranda</button>
+    <button role="tab" id="t-kenali" data-v="kenali" aria-selected="false">Kenali Hewan</button>
+    <button role="tab" id="t-kelompok" data-v="kelompok" aria-selected="false">Pengelompokan</button>
+    <button role="tab" id="t-kuis" data-v="kuis" aria-selected="false">Kuis 10 Soal</button>
+    <button role="tab" id="t-cara" data-v="cara" aria-selected="false">Cara Pakai</button>
+  </nav>
+
+  <section class="view" id="v-mulai">
+    <div class="hero-card">
+      <div class="parade" id="parade" aria-hidden="true"></div>
+      <h2>Ayo belajar tentang hewan!</h2>
+      <p>Kenali 24 hewan, kelompokkan mereka, lalu uji pemahamanmu dengan kuis.</p>
+      <button class="play" id="play" type="button">Mulai Belajar</button>
+    </div>
+    <h3 class="menu-title">Pilih menu</h3>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="view boxed" id="v-kenali" data-title="Kenali Hewan" style="--bc:var(--coral)" hidden>
+    <div class="intro">
+      <h2>Apa itu hewan?</h2>
+      <p>Hewan adalah makhluk hidup. Hewan tidak bisa membuat makanan sendiri, jadi ia memakan tumbuhan atau hewan lain.</p>
+      <ul>
+        <li><b>Bernapas</b> dengan paru-paru, insang, atau lubang napas.</li>
+        <li><b>Bergerak</b> dengan berjalan, melompat, terbang, berenang, atau melata.</li>
+        <li><b>Makan dan minum</b> untuk mendapatkan tenaga.</li>
+        <li><b>Tumbuh dan berkembang</b> dari anak menjadi dewasa.</li>
+        <li><b>Berkembang biak</b> dengan bertelur atau melahirkan.</li>
+        <li><b>Peka terhadap rangsangan</b>, misalnya lari saat ada bahaya.</li>
+      </ul>
+    </div>
+    <p class="lead">Pilih jenis hewan, lalu baca ciri-ciri, tempat hidup, dan makanannya. Tekan "Lihat selengkapnya" untuk materi tambahan.</p>
+    <div class="chips" id="filter" role="group" aria-label="Saring jenis hewan"></div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="view boxed" id="v-kelompok" data-title="Pengelompokan" style="--bc:var(--sky)" hidden>
+    <p class="lead">Hewan bisa dikelompokkan dengan cara yang berbeda-beda. Pilih salah satu cara di bawah ini.</p>
+    <div class="seg" id="modes" role="tablist" aria-label="Cara pengelompokan"></div>
+    <div class="groups" id="groups"></div>
+    <div class="note" id="gnote"></div>
+  </section>
+
+  <section class="view boxed" id="v-cara" data-title="Cara Pakai" style="--bc:var(--green)" hidden>
+    <p class="lead">Ikuti langkah-langkah ini untuk belajar dengan Dunia Hewan. Menu ada di bagian atas halaman. Di layar kecil, geser menu ke kiri untuk melihat menu lainnya.</p>
+    <div class="guide">
+      <div class="gcard">
+        <h2>Untuk siswa</h2>
+        <ol class="steps">
+          <li><b>Buka menu Kenali Hewan.</b> Baca dulu kotak "Apa itu hewan?" di bagian atas.</li>
+          <li><b>Pilih jenis hewan.</b> Tekan tombol Mamalia, Unggas, Reptil, dan seterusnya. Tekan Semua untuk melihat semua hewan.</li>
+          <li><b>Baca kartu hewan.</b> Di sana ada gambar, ciri-ciri, tempat hidup, makanan, dan cara berkembang biaknya.</li>
+          <li><b>Tekan "Lihat selengkapnya".</b> Kamu akan menemukan penutup tubuh, cara bergerak, alat pernapasan, sebutan anak, manfaat, dan fakta menarik.</li>
+          <li><b>Buka menu Pengelompokan.</b> Pilih satu cara mengelompokkan, lalu lihat hewan mana saja yang masuk ke tiap kelompok.</li>
+          <li><b>Kerjakan Kuis 10 Soal.</b> Pilih satu jawaban, baca penjelasannya, lalu tekan "Soal berikutnya". Di akhir kuis kamu melihat nilai dan soal yang perlu dipelajari lagi.</li>
+          <li><b>Ulangi kuis.</b> Tekan "Main lagi" sampai nilaimu 10.</li>
+        </ol>
+        <button class="next" id="go-belajar" type="button">Mulai belajar</button>
+      </div>
+      <div class="gcard alt">
+        <h2>Untuk guru</h2>
+        <ul class="tips">
+          <li><b>Sebelum mengajar.</b> Buka halaman ini di komputer, tablet, atau HP. Perlu koneksi internet untuk membuka tautannya. Untuk kelas, tampilkan di layar proyektor.</li>
+          <li><b>Pengenalan.</b> Bahas kotak "Apa itu hewan?" bersama siswa. Tanyakan hewan apa yang mereka pelihara atau pernah lihat.</li>
+          <li><b>Kegiatan inti.</b> Bahas satu jenis hewan setiap kali, misalnya mamalia, lalu minta siswa membaca kartunya. Tutup dengan tanya jawab tentang tempat hidup dan makanannya.</li>
+          <li><b>Pengelompokan.</b> Minta siswa menyebut hewan lain di luar daftar, lalu menentukan kelompoknya: herbivora, karnivora, atau omnivora, juga ovipar atau vivipar.</li>
+          <li><b>Penilaian.</b> Pakai Kuis 10 Soal di akhir pelajaran. Nilai 9 atau 10 mendapat tiga bintang. Soal yang salah tampil di akhir kuis, sehingga bisa dibahas bersama.</li>
+          <li><b>Catatan.</b> Nilai kuis tidak disimpan. Jika perlu rekap, catat nilai siswa secara manual. Kuis dapat diulang sebanyak yang dibutuhkan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="view boxed" id="v-kuis" data-title="Kuis 10 Soal" style="--bc:var(--sun);--bt:var(--sun-ink)" hidden>
+    <div class="quiz" id="quiz"></div>
+  </section>
+</div>
+
+<script>
+var COLORS=['--green','--coral','--sky','--sun'];
+var A=[
+ {n:'Kucing',k:'Mamalia',c:'--coral',ciri:'Tubuh berbulu, berkumis, bercakar tajam, dan bisa memanjat.',hab:'Rumah dan sekitarnya (darat).',mak:'Ikan, daging, dan makanan kucing.',mt:'Karnivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Sapi',k:'Mamalia',c:'--coral',ciri:'Badan besar, bertanduk, berkuku belah, dan menghasilkan susu.',hab:'Kandang dan padang rumput (darat).',mak:'Rumput dan jerami.',mt:'Herbivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Kambing',k:'Mamalia',c:'--coral',ciri:'Berjanggut, bertanduk, berkuku belah, dan pandai memanjat.',hab:'Kandang, ladang, dan lereng bukit (darat).',mak:'Rumput dan dedaunan.',mt:'Herbivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Gajah',k:'Mamalia',c:'--coral',ciri:'Bertubuh sangat besar, berbelalai, bertelinga lebar, dan bergading.',hab:'Hutan dan savana (darat).',mak:'Rumput, dedaunan, dan kulit kayu.',mt:'Herbivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Singa',k:'Mamalia',c:'--coral',ciri:'Bercakar dan bertaring tajam. Singa jantan memiliki surai.',hab:'Savana, padang rumput luas (darat).',mak:'Daging, misalnya rusa dan zebra.',mt:'Karnivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Ayam',k:'Unggas',c:'--sun',ciri:'Berparuh, berbulu, bersayap, berkaki dua dengan cakar.',hab:'Kandang dan pekarangan (darat).',mak:'Biji-bijian, jagung, dan cacing.',mt:'Omnivora',bk:'Bertelur',tp:'Darat'},
+ {n:'Bebek',k:'Unggas',c:'--sun',ciri:'Paruh pipih, kaki berselaput untuk berenang, bulu tidak mudah basah.',hab:'Kolam, sawah, dan sungai (darat dan air).',mak:'Biji-bijian, siput, serangga, dan ikan kecil.',mt:'Omnivora',bk:'Bertelur',tp:'Darat dan air'},
+ {n:'Ular',k:'Reptil',c:'--green',ciri:'Tubuh panjang tanpa kaki, kulit bersisik, dan menjulurkan lidah.',hab:'Hutan, semak, dan sawah (darat).',mak:'Tikus, katak, dan telur.',mt:'Karnivora',bk:'Bertelur',tp:'Darat'},
+ {n:'Katak',k:'Amfibi',c:'--sky',ciri:'Kulit licin dan lembap, kaki belakang panjang untuk melompat.',hab:'Dua alam: kolam, sawah, dan daratan lembap.',mak:'Serangga kecil.',mt:'Karnivora',bk:'Bertelur',tp:'Dua alam'},
+ {n:'Ikan Mas',k:'Ikan',c:'--sky',ciri:'Tubuh bersisik, bersirip, dan bernapas dengan insang.',hab:'Air tawar: kolam dan sungai (air).',mak:'Pelet, cacing, dan tumbuhan air.',mt:'Omnivora',bk:'Bertelur',tp:'Air'},
+ {n:'Kupu-kupu',k:'Serangga',c:'--green',ciri:'Enam kaki, dua pasang sayap berwarna, dan sepasang antena.',hab:'Taman dan kebun (darat dan udara).',mak:'Madu bunga (nektar).',mt:'Herbivora',bk:'Bertelur',tp:'Darat'},
+ {n:'Kelinci',k:'Mamalia',c:'--coral',ciri:'Telinga panjang, bulu lembut, gigi depan besar, dan pandai melompat.',hab:'Kandang dan liang di tanah (darat).',mak:'Wortel, sayuran, dan rumput.',mt:'Herbivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Kuda',k:'Mamalia',c:'--coral',ciri:'Berkuku tunggal, berlari cepat, bersurai, dan berekor panjang.',hab:'Padang rumput dan kandang (darat).',mak:'Rumput dan jerami.',mt:'Herbivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Anjing',k:'Mamalia',c:'--coral',ciri:'Penciuman tajam, berbulu, bergigi taring, dan setia pada pemiliknya.',hab:'Rumah dan sekitarnya (darat).',mak:'Daging, tulang, dan nasi.',mt:'Omnivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Harimau',k:'Mamalia',c:'--coral',ciri:'Berbulu loreng, bercakar tajam, bertaring, dan pandai berenang.',hab:'Hutan (darat).',mak:'Daging, misalnya rusa dan babi hutan.',mt:'Karnivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Jerapah',k:'Mamalia',c:'--coral',ciri:'Leher dan kaki sangat panjang, kulit bertotol-totol, bertanduk kecil.',hab:'Savana (darat).',mak:'Daun pohon yang tinggi.',mt:'Herbivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Monyet',k:'Mamalia',c:'--coral',ciri:'Berekor, tangan dan kakinya bisa menggenggam, pandai memanjat.',hab:'Hutan dan pepohonan (darat).',mak:'Buah, daun, dan serangga.',mt:'Omnivora',bk:'Melahirkan',tp:'Darat'},
+ {n:'Lumba-lumba',k:'Mamalia',c:'--coral',ciri:'Hidup di air tetapi bernapas dengan paru-paru, jadi naik ke permukaan untuk mengambil udara.',hab:'Laut (air).',mak:'Ikan dan cumi.',mt:'Karnivora',bk:'Melahirkan',tp:'Air'},
+ {n:'Elang',k:'Unggas',c:'--sun',ciri:'Paruh melengkung tajam, cakar kuat, mata tajam, dan terbang tinggi.',hab:'Hutan dan pegunungan (darat dan udara).',mak:'Tikus, ular, dan ikan.',mt:'Karnivora',bk:'Bertelur',tp:'Darat'},
+ {n:'Burung Hantu',k:'Unggas',c:'--sun',ciri:'Mata besar, kepala bisa berputar, dan terbang tanpa suara. Aktif di malam hari.',hab:'Hutan dan pepohonan (darat).',mak:'Tikus dan serangga.',mt:'Karnivora',bk:'Bertelur',tp:'Darat'},
+ {n:'Buaya',k:'Reptil',c:'--green',ciri:'Kulit bersisik tebal, rahang kuat bergigi tajam, dan berekor panjang.',hab:'Sungai dan rawa (darat dan air).',mak:'Ikan dan hewan lain.',mt:'Karnivora',bk:'Bertelur',tp:'Darat dan air'},
+ {n:'Hiu',k:'Ikan',c:'--sky',ciri:'Tubuh ramping, sirip punggung tinggi, gigi tajam, dan bernapas dengan insang.',hab:'Laut (air).',mak:'Ikan dan cumi.',mt:'Karnivora',bk:'Ovovivipar',tp:'Air'},
+ {n:'Lebah',k:'Serangga',c:'--green',ciri:'Enam kaki, dua pasang sayap, bersengat, dan hidup berkelompok.',hab:'Sarang di pohon dan kebun bunga (darat dan udara).',mak:'Nektar dan serbuk sari.',mt:'Herbivora',bk:'Bertelur',tp:'Darat'},
+ {n:'Semut',k:'Serangga',c:'--green',ciri:'Enam kaki, dua antena, tubuh kecil, dan hidup berkoloni.',hab:'Tanah dan pepohonan (darat).',mak:'Gula, remah, dan serangga kecil.',mt:'Omnivora',bk:'Bertelur',tp:'Darat'}
+];
+/* materi tambahan: pt penutup tubuh, gr cara bergerak, nap alat napas, anak sebutan anak, mf manfaat, fu fakta */
+var X={
+ 'Kucing':{pt:'Bulu',gr:'Berjalan dan berlari dengan empat kaki, pandai memanjat.',nap:'Paru-paru',anak:'Anak kucing',mf:'Menjaga rumah dari tikus dan menjadi hewan peliharaan.',fu:'Kumis kucing membantu merasakan lebar celah yang akan dilewati.'},
+ 'Sapi':{pt:'Bulu pendek',gr:'Berjalan dengan empat kaki.',nap:'Paru-paru',anak:'Pedet',mf:'Menghasilkan susu dan daging, serta membantu membajak sawah.',fu:'Sapi memamah biak: makanan yang sudah ditelan dikunyah lagi.'},
+ 'Kambing':{pt:'Bulu',gr:'Berjalan dengan empat kaki dan pandai memanjat.',nap:'Paru-paru',anak:'Cempe',mf:'Menghasilkan susu, daging, dan kulit.',fu:'Kambing juga memamah biak seperti sapi.'},
+ 'Gajah':{pt:'Kulit tebal berkerut dengan sedikit rambut',gr:'Berjalan dengan empat kaki.',nap:'Paru-paru',anak:'Anak gajah',mf:'Gajah dilindungi dan menjadi daya tarik wisata. Di hutan, ia membantu menyebarkan biji tumbuhan.',fu:'Belalai gajah dipakai untuk minum, mandi, mengambil makanan, dan menyapa sesama gajah.'},
+ 'Singa':{pt:'Bulu pendek, singa jantan bersurai',gr:'Berjalan dan berlari dengan empat kaki.',nap:'Paru-paru',anak:'Anak singa',mf:'Menjaga jumlah hewan pemakan rumput tetap seimbang.',fu:'Singa hidup berkelompok. Kelompok singa disebut pride.'},
+ 'Ayam':{pt:'Bulu',gr:'Berjalan dengan dua kaki dan bisa terbang rendah.',nap:'Paru-paru',anak:'Anak ayam',mf:'Menghasilkan telur dan daging.',fu:'Induk ayam mengerami telur sekitar 21 hari sebelum menetas.'},
+ 'Bebek':{pt:'Bulu',gr:'Berjalan dengan dua kaki dan berenang.',nap:'Paru-paru',anak:'Anak bebek',mf:'Menghasilkan telur dan daging. Bebek juga memakan hama di sawah.',fu:'Bulu bebek berminyak sehingga air mudah menetes.'},
+ 'Ular':{pt:'Sisik',gr:'Melata (merayap) di tanah.',nap:'Paru-paru',anak:'Anak ular',mf:'Mengendalikan jumlah tikus di sawah.',fu:'Ular berganti kulit secara berkala saat tubuhnya tumbuh.'},
+ 'Katak':{pt:'Kulit licin dan lembap, tanpa sisik',gr:'Melompat di darat dan berenang di air.',nap:'Insang saat berudu. Paru-paru dan kulit saat dewasa.',anak:'Berudu (kecebong)',mf:'Memakan serangga pengganggu tanaman.',fu:'Katak mengalami metamorfosis: telur, berudu, katak muda, lalu katak dewasa.'},
+ 'Ikan Mas':{pt:'Sisik',gr:'Berenang dengan bantuan sirip.',nap:'Insang',anak:'Anak ikan (benih)',mf:'Dipelihara sebagai ikan hias dan ikan konsumsi.',fu:'Garis di sisi tubuh ikan membantu merasakan getaran air.'},
+ 'Kupu-kupu':{pt:'Sisik halus pada sayap',gr:'Terbang dengan dua pasang sayap.',nap:'Lubang napas di sisi tubuh (spirakel)',anak:'Ulat',mf:'Membantu penyerbukan bunga.',fu:'Kupu-kupu bermetamorfosis sempurna: telur, ulat, kepompong, lalu kupu-kupu.'},
+ 'Kelinci':{pt:'Bulu',gr:'Melompat dengan kaki belakang yang kuat.',nap:'Paru-paru',anak:'Anak kelinci',mf:'Dipelihara sebagai hewan peliharaan dan diambil dagingnya.',fu:'Gigi depan kelinci terus tumbuh, jadi ia perlu menggigit makanan keras.'},
+ 'Kuda':{pt:'Bulu pendek, ada surai di leher',gr:'Berjalan, berlari, dan berderap dengan empat kaki.',nap:'Paru-paru',anak:'Anak kuda',mf:'Menarik delman dan menjadi alat angkut. Kuda juga dipakai untuk olahraga berkuda.',fu:'Kuda bisa tidur sambil berdiri.'},
+ 'Anjing':{pt:'Bulu',gr:'Berjalan dan berlari dengan empat kaki.',nap:'Paru-paru',anak:'Anak anjing',mf:'Menjaga rumah dan membantu polisi mencari barang atau orang.',fu:'Penciuman anjing jauh lebih tajam daripada penciuman manusia.'},
+ 'Harimau':{pt:'Bulu loreng',gr:'Berjalan, berlari, dan berenang.',nap:'Paru-paru',anak:'Anak harimau',mf:'Menjaga keseimbangan rantai makanan di hutan.',fu:'Pola loreng setiap harimau berbeda, seperti sidik jari manusia.'},
+ 'Jerapah':{pt:'Bulu pendek bertotol-totol',gr:'Berjalan dengan empat kaki.',nap:'Paru-paru',anak:'Anak jerapah',mf:'Menjadi daya tarik wisata di kebun binatang dan taman safari.',fu:'Jerapah adalah hewan darat tertinggi di dunia.'},
+ 'Monyet':{pt:'Bulu',gr:'Memanjat dan berayun di pepohonan.',nap:'Paru-paru',anak:'Anak monyet',mf:'Menyebarkan biji buah sehingga hutan bisa tumbuh.',fu:'Monyet hidup berkelompok dan saling merawat bulu.'},
+ 'Lumba-lumba':{pt:'Kulit halus tanpa bulu',gr:'Berenang dengan sirip dan ekor.',nap:'Paru-paru, lewat lubang napas di kepala',anak:'Anak lumba-lumba',mf:'Menjaga jumlah ikan di laut tetap seimbang.',fu:'Lumba-lumba menyusui anaknya walaupun hidup di laut.'},
+ 'Elang':{pt:'Bulu',gr:'Terbang tinggi dengan sayap lebar.',nap:'Paru-paru',anak:'Anak elang',mf:'Mengendalikan jumlah tikus dan ular.',fu:'Lambang negara kita, Garuda Pancasila, terinspirasi dari burung elang.'},
+ 'Burung Hantu':{pt:'Bulu lembut',gr:'Terbang hampir tanpa suara.',nap:'Paru-paru',anak:'Anak burung hantu',mf:'Memburu tikus di sawah.',fu:'Burung hantu aktif di malam hari.'},
+ 'Buaya':{pt:'Sisik tebal dan keras',gr:'Berjalan di darat dan berenang di air.',nap:'Paru-paru',anak:'Anak buaya',mf:'Menjaga keseimbangan makhluk hidup di sungai dan rawa.',fu:'Buaya betina menjaga telurnya di sarang.'},
+ 'Hiu':{pt:'Kulit kasar',gr:'Berenang dengan sirip dan ekor.',nap:'Insang',anak:'Anak hiu',mf:'Menjaga keseimbangan jumlah ikan di laut.',fu:'Kerangka hiu terbuat dari tulang rawan, bukan tulang keras.'},
+ 'Lebah':{pt:'Rambut halus di tubuh',gr:'Terbang dengan dua pasang sayap.',nap:'Lubang napas di sisi tubuh (spirakel)',anak:'Larva',mf:'Menghasilkan madu dan membantu penyerbukan bunga.',fu:'Lebah madu hidup dalam koloni yang dipimpin satu ratu.'},
+ 'Semut':{pt:'Kerangka luar yang keras',gr:'Berjalan dengan enam kaki.',nap:'Lubang napas di sisi tubuh (spirakel)',anak:'Larva',mf:'Membantu menguraikan sisa makhluk hidup dan menggemburkan tanah.',fu:'Semut bekerja sama dalam koloni, seperti bergotong royong.'}
+};
+A.forEach(function(a){ var x=X[a.n]||{}; for(var k in x) a[k]=x[k]; });
+/* ilustrasi hewan (SVG, viewBox 120x120) */
+var ART=(function(){
+  var K='stroke="#2b2b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+  function eye(x,y,r){ r=r||4.2; return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#222"/><circle cx="'+(x+r*.3)+'" cy="'+(y-r*.35)+'" r="'+(r*.34)+'" fill="#fff"/>'; }
+  function el(cx,cy,rx,ry,fill,rot,extra){ var k=(extra&&extra.indexOf('stroke-width')>=0)?'stroke="none"':K; return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+k+(rot?' transform="rotate('+rot+' '+cx+' '+cy+')"':'')+(extra&&extra.indexOf('stroke-width')<0?extra:'')+'/>'; }
+  function ci(cx,cy,r,fill,ns){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" '+(ns?'':K)+'/>'; }
+  function pa(d,fill,ns,extra){ return '<path d="'+d+'" fill="'+fill+'" '+(ns?'':K)+(extra||'')+'/>'; }
+  function ln(d,w,c){ return '<path d="'+d+'" fill="none" stroke="'+(c||'#2b2b2b')+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function wrap(s){ return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+s+'</svg>'; }
+  var A={};
+
+  A['Kucing']=wrap(
+    pa('M20 56 L26 14 L54 36 Z','#E8923A')+pa('M100 56 L94 14 L66 36 Z','#E8923A')+
+    pa('M27 46 L30 24 L44 36 Z','#F4B6B6',1)+pa('M93 46 L90 24 L76 36 Z','#F4B6B6',1)+
+    el(60,68,41,35,'#F2A24B')+
+    ln('M60 34 L60 48 M49 37 L52 49 M71 37 L68 49',3,'#C9701E')+
+    el(60,82,17,12,'#FCE7C8','',' stroke-width="0"')+
+    '<ellipse cx="45" cy="64" rx="5.5" ry="6.5" fill="#8FCB52"/><ellipse cx="75" cy="64" rx="5.5" ry="6.5" fill="#8FCB52"/>'+
+    '<ellipse cx="45" cy="64" rx="1.8" ry="5" fill="#222"/><ellipse cx="75" cy="64" rx="1.8" ry="5" fill="#222"/>'+
+    pa('M54 74 L66 74 L60 81 Z','#E57B8C')+ln('M60 81 L60 86 M60 86 Q54 92 49 88 M60 86 Q66 92 71 88',2.2)+
+    ln('M38 80 L16 76 M38 84 L16 86 M82 80 L104 76 M82 84 L104 86',1.6));
+
+  A['Sapi']=wrap(
+    el(35,28,5,11,'#EAD9AA',-28)+el(85,28,5,11,'#EAD9AA',28)+
+    el(24,48,13,6.5,'#fff',22)+el(96,48,13,6.5,'#fff',-22)+el(25,49,7,3,'#F4B6B6',22,' stroke-width="0"')+el(95,49,7,3,'#F4B6B6',-22,' stroke-width="0"')+
+    el(60,58,31,38,'#fff')+
+    pa('M33 48 Q30 28 50 26 Q58 36 50 54 Q40 60 33 48 Z','#3b3b3b',1)+
+    el(60,92,23,16,'#F6B7B0')+el(51,92,3.4,4.6,'#C97C78','',' stroke-width="0"')+el(69,92,3.4,4.6,'#C97C78','',' stroke-width="0"')+
+    eye(46,62,4.5)+eye(74,62,4.5)+ln('M52 104 Q60 109 68 104',2));
+
+  A['Kambing']=wrap(
+    pa('M44 36 Q40 10 18 10 Q26 24 32 44 Z','#D9C7A0')+pa('M76 36 Q80 10 102 10 Q94 24 88 44 Z','#D9C7A0')+
+    el(20,58,15,6.5,'#EFE6D8',14)+el(100,58,15,6.5,'#EFE6D8',-14)+
+    pa('M38 42 Q60 28 82 42 Q92 74 76 98 Q60 110 44 98 Q28 74 38 42 Z','#F3ECE0')+
+    '<ellipse cx="46" cy="60" rx="6" ry="4.6" fill="#E7C65A"/><ellipse cx="74" cy="60" rx="6" ry="4.6" fill="#E7C65A"/>'+
+    '<rect x="42" y="58" width="8" height="4.4" rx="2" fill="#222"/><rect x="70" y="58" width="8" height="4.4" rx="2" fill="#222"/>'+
+    el(60,90,13,9,'#EBC9C0')+el(55,90,2,3,'#9C6A63','',' stroke-width="0"')+el(65,90,2,3,'#9C6A63','',' stroke-width="0"')+
+    pa('M50 100 Q60 124 70 100 Z','#E4D9C6')+ln('M52 98 Q60 102 68 98',2));
+
+  A['Gajah']=wrap(
+    el(22,56,22,29,'#9AA3AD')+el(22,58,13,19,'#D9AEAE','',' stroke-width="0"')+el(98,56,22,29,'#9AA3AD')+el(98,58,13,19,'#D9AEAE','',' stroke-width="0"')+
+    el(60,52,31,33,'#AAB3BD')+
+    pa('M47 62 Q44 96 54 110 Q64 116 66 104 Q58 96 64 66 Z','#AAB3BD')+
+    ln('M52 74 L62 74 M51 84 L61 84 M51 94 L60 94',1.6,'#7E8892')+
+    pa('M42 78 Q34 94 40 106 Q48 96 48 80 Z','#F7F1E1')+pa('M78 78 Q86 94 80 106 Q72 96 72 80 Z','#F7F1E1')+
+    eye(46,48,3.8)+eye(74,48,3.8));
+
+  A['Singa']=(function(){
+    var m=''; for(var i=0;i<16;i++){ var a=i/16*Math.PI*2; m+=ci((60+Math.cos(a)*40).toFixed(1),(62+Math.sin(a)*40).toFixed(1),14,'#B56F28'); }
+    return wrap(m+ci(60,62,42,'#B56F28',1)+
+      ci(34,34,9,'#F0B65A')+ci(86,34,9,'#F0B65A')+ci(34,35,4,'#C98A6A',1)+ci(86,35,4,'#C98A6A',1)+
+      el(60,64,28,30,'#F0B65A')+el(60,80,15,11,'#FBE3B5')+
+      pa('M54 70 L66 70 L60 78 Z','#8A4B3C')+ln('M60 78 L60 84 M60 84 Q53 90 48 85 M60 84 Q67 90 72 85',2)+
+      eye(47,58,4)+eye(73,58,4)+ln('M40 50 L52 53 M80 50 L68 53',2));
+  })();
+
+  A['Ayam']=wrap(
+    el(24,74,12,22,'#E9DFCB',-30)+el(30,86,10,18,'#D8CBB1',-50)+
+    el(58,82,34,27,'#F7F2E8')+el(54,84,19,14,'#E8DCC4')+
+    ci(76,46,19,'#F7F2E8')+
+    ci(70,26,6,'#D93B30')+ci(78,23,6.5,'#D93B30')+ci(86,27,6,'#D93B30')+
+    pa('M92 42 L108 48 L92 54 Z','#F2A93B')+el(88,62,5,8,'#D93B30')+eye(82,42,3.6)+
+    ln('M50 108 L50 116 M44 116 L56 116 M68 108 L68 116 M62 116 L74 116',2.6,'#E39A2E'));
+
+  A['Bebek']=wrap(
+    '<path d="M0 100 Q15 94 30 100 T60 100 T90 100 T120 100 V120 H0 Z" fill="#7FB8E6"/>'+
+    el(54,84,36,23,'#F8D348')+el(46,84,20,12,'#EBBE2E')+
+    pa('M20 74 Q10 66 14 56 Q26 62 30 74 Z','#F8D348')+
+    ci(82,46,20,'#F8D348')+
+    el(103,52,14,6.5,'#F59B2D')+ln('M92 52 L112 52',1.6)+eye(86,42,3.8)+
+    '<path d="M0 104 Q15 98 30 104 T60 104 T90 104 T120 104" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>');
+
+  A['Ular']=wrap(
+    '<path d="M22 100 C14 70 62 92 58 62 C54 36 94 56 88 34" fill="none" stroke="#2b2b2b" stroke-width="19" stroke-linecap="round"/>'+
+    '<path d="M22 100 C14 70 62 92 58 62 C54 36 94 56 88 34" fill="none" stroke="#5DA64B" stroke-width="14" stroke-linecap="round"/>'+
+    '<path d="M22 100 C14 70 62 92 58 62 C54 36 94 56 88 34" fill="none" stroke="#F2D75A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>'+
+    el(92,26,14,10,'#5DA64B',-25)+eye(97,21,3.2)+
+    ln('M104 30 L114 34 M114 34 L119 31 M114 34 L119 38',2,'#D93B30'));
+
+  A['Katak']=wrap(
+    el(60,76,46,32,'#6BBF4E')+
+    ci(36,44,15,'#8ED46A')+ci(84,44,15,'#8ED46A')+ci(36,44,9.5,'#fff',1)+ci(84,44,9.5,'#fff',1)+eye(37,45,5.5)+eye(83,45,5.5)+
+    ln('M22 82 Q60 104 98 82',2.6)+el(52,66,1.6,1.2,'#2b2b2b','',' stroke-width="0"')+el(68,66,1.6,1.2,'#2b2b2b','',' stroke-width="0"')+
+    el(28,82,6,4,'#F29B9B','',' stroke-width="0"')+el(92,82,6,4,'#F29B9B','',' stroke-width="0"'));
+
+  A['Ikan Mas']=wrap(
+    pa('M28 62 L5 34 Q-1 62 5 90 Z','#F9A24D')+
+    pa('M42 40 Q56 14 82 38 Z','#F9A24D')+pa('M50 82 Q60 100 74 84 Z','#F9A24D')+
+    el(56,62,36,27,'#F7842C')+el(58,72,26,12,'#FBBC7B','',' stroke-width="0"')+
+    ln('M66 44 Q60 62 66 80',2.2,'#C95E14')+
+    ci(80,56,6.2,'#fff')+eye(81,56,3.6)+ln('M90 66 Q93 68 90 71',2)+
+    ln('M34 56 Q38 60 34 64 M42 52 Q46 56 42 60 M42 66 Q46 70 42 74 M50 60 Q54 64 50 68',1.4,'#C95E14'));
+
+  A['Kupu-kupu']=wrap(
+    el(34,42,29,25,'#F28C28',-28)+el(86,42,29,25,'#F28C28',28)+
+    el(40,78,21,19,'#F6A94C',18)+el(80,78,21,19,'#F6A94C',-18)+
+    ci(26,36,4,'#fff',1)+ci(94,36,4,'#fff',1)+ci(32,48,3,'#fff',1)+ci(88,48,3,'#fff',1)+ci(38,80,3.5,'#fff',1)+ci(82,80,3.5,'#fff',1)+
+    ln('M26 52 L46 44 M30 34 L46 42 M94 52 L74 44 M90 34 L74 42',1.6,'#2b2b2b')+
+    el(60,64,5,26,'#3b2a20')+ci(60,36,6,'#3b2a20')+
+    ln('M58 31 Q50 14 40 12 M62 31 Q70 14 80 12',2));
+
+  A['Kelinci']=wrap(
+    el(43,30,10,29,'#F7F4F0',-6)+el(77,30,10,29,'#F7F4F0',6)+el(43,32,5,21,'#F4B6B6',-6,' stroke-width="0"')+el(77,32,5,21,'#F4B6B6',6,' stroke-width="0"')+
+    el(60,78,34,31,'#F7F4F0')+
+    el(46,90,8,6,'#EFE8E2','',' stroke-width="0"')+el(74,90,8,6,'#EFE8E2','',' stroke-width="0"')+
+    eye(46,70,4.4)+eye(74,70,4.4)+pa('M55 80 L65 80 L60 86 Z','#E57B8C')+
+    ln('M60 86 L60 91 M60 91 Q54 96 49 92 M60 91 Q66 96 71 92',2)+
+    '<rect x="56" y="94" width="8" height="8" rx="2" fill="#fff" '+K+'/>'+
+    ln('M34 84 L12 80 M34 88 L12 92 M86 84 L108 80 M86 88 L108 92',1.5));
+
+  A['Kuda']=wrap(
+    pa('M36 34 L38 8 L52 28 Z','#B5763E')+pa('M84 34 L82 8 L68 28 Z','#B5763E')+
+    pa('M44 24 Q60 10 76 24 L80 46 Q60 38 40 46 Z','#4A2F17')+
+    pa('M40 40 Q36 72 42 98 Q46 112 60 112 Q74 112 78 98 Q84 72 80 40 Q60 26 40 40 Z','#B5763E')+
+    '<path d="M55 38 Q60 34 65 38 L66 90 Q60 94 54 90 Z" fill="#fff"/>'+
+    el(60,102,17,11,'#8E5A2D')+el(53,102,2.6,3.6,'#3a2210','',' stroke-width="0"')+el(67,102,2.6,3.6,'#3a2210','',' stroke-width="0"')+
+    eye(43,58,4.4)+eye(77,58,4.4)+
+    pa('M44 24 Q40 40 48 46 Q50 34 56 28 Z','#4A2F17',1));
+
+  A['Anjing']=wrap(
+    el(26,60,13,26,'#8A5530',14)+el(94,60,13,26,'#8A5530',-14)+
+    el(60,62,33,32,'#D9A066')+el(60,82,19,16,'#FBF0DE')+
+    ci(60,48,0.1,'#D9A066',1)+
+    pa('M54 66 Q60 62 66 66 Q66 74 60 76 Q54 74 54 66 Z','#222')+
+    ln('M60 76 L60 82 M60 82 Q52 90 46 84 M60 82 Q68 90 74 84',2)+
+    pa('M54 88 Q60 108 66 88 Z','#F08A99')+
+    eye(46,54,4.4)+eye(74,54,4.4)+ln('M40 45 L52 48 M80 45 L68 48',2));
+
+  A['Harimau']=wrap(
+    ci(30,32,12,'#F28A2E')+ci(90,32,12,'#F28A2E')+ci(30,33,5,'#3a2a1a',1)+ci(90,33,5,'#3a2a1a',1)+
+    ci(60,64,40,'#F28A2E')+
+    ln('M60 26 L60 44 M48 28 L52 44 M72 28 L68 44',4,'#2b2b2b')+
+    ln('M22 60 L36 64 M22 72 L36 72 M98 60 L84 64 M98 72 L84 72 M26 84 L38 80 M94 84 L82 80',3.4,'#2b2b2b')+
+    el(60,84,22,15,'#FFF6E8')+
+    '<ellipse cx="45" cy="56" rx="6" ry="5" fill="#F5D45A"/><ellipse cx="75" cy="56" rx="6" ry="5" fill="#F5D45A"/>'+
+    '<circle cx="45" cy="56" r="2.6" fill="#222"/><circle cx="75" cy="56" r="2.6" fill="#222"/>'+
+    pa('M54 72 L66 72 L60 80 Z','#E57B8C')+ln('M60 80 L60 86 M60 86 Q52 92 47 88 M60 86 Q68 92 73 88',2));
+
+  A['Jerapah']=wrap(
+    pa('M44 70 L40 120 L80 120 L76 70 Z','#F3C560')+
+    ci(50,100,4,'#B87A2C',1)+ci(70,92,4.5,'#B87A2C',1)+ci(56,112,4,'#B87A2C',1)+
+    ln('M46 26 L44 6 M74 26 L76 6',3)+ci(44,6,4.5,'#5A3A1A')+ci(76,6,4.5,'#5A3A1A')+
+    el(26,40,14,6.5,'#F3C560',20)+el(94,40,14,6.5,'#F3C560',-20)+
+    el(60,50,23,30,'#F3C560')+
+    ci(50,32,4,'#B87A2C',1)+ci(70,30,3.4,'#B87A2C',1)+ci(60,44,2.6,'#B87A2C',1)+
+    el(60,76,17,13,'#E9B146')+el(54,76,2.4,3.4,'#6A4420','',' stroke-width="0"')+el(66,76,2.4,3.4,'#6A4420','',' stroke-width="0"')+
+    eye(48,50,4.2)+eye(72,50,4.2)+ln('M54 86 Q60 90 66 86',2));
+
+  A['Monyet']=wrap(
+    ci(20,62,12,'#8B5A2B')+ci(100,62,12,'#8B5A2B')+ci(20,62,6,'#EBCB9E',1)+ci(100,62,6,'#EBCB9E',1)+
+    ci(60,54,34,'#8B5A2B')+
+    ci(48,58,15,'#F0CFA3')+ci(72,58,15,'#F0CFA3')+el(60,82,21,17,'#F0CFA3')+
+    ci(60,60,0.1,'#F0CFA3',1)+
+    eye(48,56,4.2)+eye(72,56,4.2)+
+    el(55,76,2,1.6,'#6a4a2a','',' stroke-width="0"')+el(65,76,2,1.6,'#6a4a2a','',' stroke-width="0"')+
+    ln('M48 88 Q60 98 72 88',2.4));
+
+  A['Lumba-lumba']=wrap(
+    pa('M6 72 Q12 56 30 50 Q62 28 94 44 Q104 50 110 36 Q116 62 100 72 Q72 94 30 86 Q12 84 6 72 Z','#6F93AE')+
+    pa('M8 74 Q40 92 98 72 Q70 86 30 84 Z','#DDE9F1',1)+
+    pa('M58 38 Q64 16 80 42 Z','#6F93AE')+
+    pa('M44 72 Q42 92 56 94 Q52 80 60 74 Z','#5E8199')+
+    eye(28,64,3.6)+ln('M6 72 Q18 74 28 70',2)+
+    '<path d="M0 100 Q15 94 30 100 T60 100 T90 100 T120 100 V120 H0 Z" fill="#7FB8E6" opacity=".85"/>');
+
+  A['Elang']=wrap(
+    pa('M18 120 Q18 82 58 74 Q100 82 102 120 Z','#6B4423')+
+    pa('M40 100 Q60 90 80 100 M36 112 Q60 100 84 112','#6B4423',1)+
+    ln('M40 100 Q60 90 80 100 M36 112 Q60 100 84 112',2,'#8A5C34')+
+    pa('M44 80 Q58 92 72 80 L66 70 L50 70 Z','#fff')+
+    ci(56,44,25,'#fff')+
+    pa('M72 38 Q98 36 96 60 Q88 50 76 54 Z','#F2B01E')+ln('M74 49 Q86 46 92 50',1.6)+
+    ci(64,38,5,'#F2B01E',1)+eye(64,38,2.8)+ln('M55 33 L70 38',3));
+
+  A['Burung Hantu']=wrap(
+    pa('M32 34 L34 12 L50 28 Z','#8A5B35')+pa('M88 34 L86 12 L70 28 Z','#8A5B35')+
+    el(60,68,35,42,'#A8764A')+
+    el(60,86,20,22,'#EBD9B8','',' stroke-width="0"')+
+    ln('M50 80 Q60 86 70 80 M48 90 Q60 96 72 90 M50 100 Q60 106 70 100',1.8,'#B38F5C')+
+    el(24,76,8,26,'#8A5B35',8)+el(96,76,8,26,'#8A5B35',-8)+
+    ci(45,52,19,'#EBD9B8')+ci(75,52,19,'#EBD9B8')+
+    ci(45,52,12,'#F2C94A')+ci(75,52,12,'#F2C94A')+eye(45,52,6.4)+eye(75,52,6.4)+
+    pa('M54 60 L66 60 L60 74 Z','#F29B3A')+
+    ln('M54 112 L54 118 M66 112 L66 118',3,'#E39A2E'));
+
+  A['Buaya']=(function(){
+    var t=''; for(var i=0;i<7;i++){ t+='<path d="M'+(42+i*10)+' 66 l4 7 l4 -7 Z" fill="#fff" stroke="#2b2b2b" stroke-width="1.2"/>'; }
+    return wrap(
+      pa('M6 78 Q16 54 44 54 L102 54 Q116 54 116 64 Q116 74 102 74 L58 76 Q30 92 6 78 Z','#5E9A4A')+
+      pa('M8 78 Q30 90 58 76 L102 74 Q114 74 116 66 Q108 80 58 84 Q26 94 8 78 Z','#CFE3A5',1)+
+      t+
+      ci(40,50,9,'#6FB05A')+ci(40,50,5,'#F2D75A',1)+'<rect x="38.8" y="45.5" width="2.4" height="9" rx="1.2" fill="#222"/>'+
+      ci(108,58,2,'#2f4a25',1)+
+      ln('M22 62 L26 66 M30 60 L34 64 M72 58 L76 62 M84 58 L88 62',2,'#3f6b32'));
+  })();
+
+  A['Hiu']=wrap(
+    pa('M96 62 L116 34 L110 64 L118 92 Z','#7C95A8')+
+    pa('M6 70 Q28 44 66 44 Q94 44 102 62 Q94 80 66 86 Q28 94 6 70 Z','#7C95A8')+
+    pa('M8 72 Q28 90 66 86 Q94 80 102 62 Q84 76 8 72 Z','#EEF3F7',1)+
+    pa('M50 48 L68 18 L78 48 Z','#6C8598')+
+    pa('M46 76 L36 100 L62 82 Z','#6C8598')+
+    eye(26,62,3.4)+
+    ln('M54 54 Q50 62 54 70 M60 52 Q56 62 60 72 M66 52 Q62 62 66 72',1.6,'#52697A')+
+    ln('M8 72 Q20 76 34 74',2)+
+    '<path d="M14 73 l3 5 l3 -5 Z M22 75 l3 5 l3 -5 Z M30 75 l3 4 l2 -4 Z" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>');
+
+  A['Lebah']=wrap(
+    el(54,42,17,10,'#DCEBFA',-22,' fill-opacity=".9"')+el(74,40,17,10,'#DCEBFA',22,' fill-opacity=".9"')+
+    el(66,76,28,21,'#F6C928')+
+    '<path d="M54 58 Q50 76 54 94 M66 56 Q64 76 66 96 M78 58 Q80 76 78 94" fill="none" stroke="#2b2b2b" stroke-width="7" stroke-linecap="butt"/>'+
+    el(66,76,28,21,'none')+
+    pa('M94 70 L108 76 L94 82 Z','#3a3a3a')+
+    ci(34,70,13,'#3a3a3a')+ci(30,66,3.4,'#fff',1)+ci(30,66,1.6,'#222',1)+
+    ln('M32 58 Q26 44 14 40 M38 58 Q40 44 30 34',2.2)+
+    ln('M28 76 Q34 80 40 76',2,'#fff'));
+
+  A['Semut']=(function(){
+    var legs='M52 72 L44 96 M56 74 L58 100 M62 72 L74 96 M52 62 L40 46 M56 60 L56 44 M62 62 L74 48';
+    return wrap(
+      ln(legs,3,'#2b2b2b')+
+      ci(88,70,20,'#6A3A22')+ci(56,66,12,'#7A4529')+ci(30,64,11,'#6A3A22')+
+      ln('M42 66 L46 66',4,'#6A3A22')+
+      eye(26,60,3)+eye(34,60,3)+
+      ln('M26 54 Q20 40 8 38 M34 54 Q38 38 28 28',2.4)+
+      ci(92,64,4,'#9A6A4A',1));
+  })();
+
+  return A;
+})();
+
+function col(c){return 'var('+c+')'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function $(i){return document.getElementById(i)}
+
+/* tabs */
+var VIEWS=['mulai','kenali','kelompok','kuis','cara'];
+function show(v){
+  if(VIEWS.indexOf(v)<0) v='mulai';
+  document.querySelector('nav.tabs').hidden=(v==='mulai');
+  VIEWS.forEach(function(x){ $('v-'+x).hidden=(x!==v); $('t-'+x).setAttribute('aria-selected',x===v?'true':'false'); });
+  try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);}catch(e){}
+}
+document.querySelectorAll('nav.tabs button').forEach(function(b){ b.addEventListener('click',function(){show(b.dataset.v); window.scrollTo(0,0);}); });
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+$('go-belajar').addEventListener('click',function(){show('kenali');window.scrollTo(0,0);});
+
+/* kenali */
+var kelas=['Semua'].concat(A.map(function(a){return a.k}).filter(function(v,i,s){return s.indexOf(v)===i}));
+var cur='Semua';
+function renderFilter(){
+  $('filter').innerHTML=kelas.map(function(k){return '<button class="chip" aria-pressed="'+(k===cur)+'" data-k="'+esc(k)+'">'+esc(k)+'</button>'}).join('');
+  $('filter').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.k;renderFilter();renderCards();})});
+}
+function renderCards(){
+  $('cards').innerHTML=A.filter(function(a){return cur==='Semua'||a.k===cur}).map(function(a,i){
+    return '<article class="card" style="--c:'+col(a.c)+'"><div class="pic" role="img" aria-label="Gambar '+esc(a.n)+'">'+ART[a.n]+'</div><div class="head"><h3>'+esc(a.n)+'</h3><span class="badge">'+esc(a.k)+'</span></div>'+
+    '<dl><div><dt>Ciri-ciri</dt><dd>'+esc(a.ciri)+'</dd></div><div><dt>Tempat hidup</dt><dd>'+esc(a.hab)+'</dd></div><div><dt>Makanan</dt><dd>'+esc(a.mak)+' ('+esc(a.mt)+')</dd></div><div><dt>Berkembang biak</dt><dd>'+esc(a.bk)+'</dd></div></dl>'+
+    '<details><summary>Lihat selengkapnya</summary><dl>'+
+      '<div><dt>Penutup tubuh</dt><dd>'+esc(a.pt)+'</dd></div>'+
+      '<div><dt>Cara bergerak</dt><dd>'+esc(a.gr)+'</dd></div>'+
+      '<div><dt>Alat pernapasan</dt><dd>'+esc(a.nap)+'</dd></div>'+
+      '<div><dt>Sebutan anak</dt><dd>'+esc(a.anak)+'</dd></div>'+
+      '<div><dt>Manfaat</dt><dd>'+esc(a.mf)+'</dd></div>'+
+      '<div><dt>Tahukah kamu?</dt><dd>'+esc(a.fu)+'</dd></div>'+
+    '</dl></details></article>';
+  }).join('');
+}
+
+/* pengelompokan */
+function by(f){return A.filter(f)}
+var MODES=[
+ {id:'mak',t:'Jenis makanan',note:'Herbivora, karnivora, dan omnivora dibedakan dari apa yang mereka makan.',g:[
+   {t:'Herbivora',c:'--green',d:'Pemakan tumbuhan: rumput, daun, dan buah.',a:by(function(a){return a.mt==='Herbivora'})},
+   {t:'Karnivora',c:'--coral',d:'Pemakan daging hewan lain.',a:by(function(a){return a.mt==='Karnivora'})},
+   {t:'Omnivora',c:'--sun',d:'Pemakan tumbuhan dan daging.',a:by(function(a){return a.mt==='Omnivora'})}]},
+ {id:'bk',t:'Cara berkembang biak',note:'Tidak semua hiu ovovivipar. Ada jenis hiu yang bertelur dan ada yang melahirkan. Beberapa jenis ular juga ovovivipar.',g:[
+   {t:'Ovipar (bertelur)',c:'--sun',d:'Induk bertelur, anak menetas dari telur di luar tubuh induk.',a:by(function(a){return a.bk==='Bertelur'})},
+   {t:'Vivipar (melahirkan)',c:'--coral',d:'Anak berkembang di dalam tubuh induk dan lahir langsung.',a:by(function(a){return a.bk==='Melahirkan'})},
+   {t:'Ovovivipar',c:'--sky',d:'Induk bertelur, tetapi telur menetas di dalam tubuh induk lalu anaknya lahir.',a:by(function(a){return a.bk==='Ovovivipar'})}]},
+ {id:'jenis',t:'Jenis hewan',note:'Pengelompokan ini berdasarkan bentuk tubuh. Mamalia menyusui anaknya, unggas berbulu dan bersayap, reptil bersisik, amfibi hidup di dua alam, ikan bernapas dengan insang, serangga berkaki enam.',g:
+   ['Mamalia','Unggas','Reptil','Amfibi','Ikan','Serangga'].map(function(k,i){
+     var d={Mamalia:'Berambut, melahirkan, dan menyusui anaknya.',Unggas:'Berbulu, bersayap, berparuh, dan bertelur.',Reptil:'Berkulit bersisik kering dan melata.',Amfibi:'Hidup di air dan di darat (dua alam).',Ikan:'Bersirip dan bernapas dengan insang.',Serangga:'Tubuh tiga bagian dan berkaki enam.'}[k];
+     return {t:k,c:COLORS[i%4],d:d,a:by(function(a){return a.k===k})};})},
+ {id:'tp',t:'Tempat hidup',note:'Hewan dua alam (amfibi) seperti katak hidup di air saat kecil dan di darat saat dewasa.',g:[
+   {t:'Hewan darat',c:'--green',d:'Hidup dan mencari makan di daratan.',a:by(function(a){return a.tp==='Darat'})},
+   {t:'Hewan air',c:'--sky',d:'Hidup di dalam air dan bernapas dengan insang.',a:by(function(a){return a.tp==='Air'})},
+   {t:'Darat dan air',c:'--sun',d:'Bisa hidup di kedua tempat.',a:by(function(a){return a.tp==='Dua alam'||a.tp==='Darat dan air'})}]}
+];
+var mode='mak';
+function renderModes(){
+  $('modes').innerHTML=MODES.map(function(m){return '<button role="tab" data-m="'+m.id+'" aria-selected="'+(m.id===mode)+'">'+esc(m.t)+'</button>'}).join('');
+  $('modes').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;renderModes();renderGroups();})});
+}
+function renderGroups(){
+  var m=MODES.filter(function(x){return x.id===mode})[0];
+  $('groups').innerHTML=m.g.map(function(g){
+    return '<div class="group" style="--c:'+col(g.c)+'"><h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p><div class="pills">'+
+      g.a.map(function(a){return '<span class="pill"><span class="mini" aria-hidden="true">'+ART[a.n]+'</span>'+esc(a.n)+'</span>'}).join('')+'</div></div>';
+  }).join('');
+  $('gnote').textContent=m.note;
+}
+
+/* kuis */
+var Q=[
+ {q:'Hewan yang hanya makan tumbuhan, seperti rumput, disebut ...',o:['Karnivora','Herbivora','Omnivora'],a:1,x:'Herbivora memakan tumbuhan. Contohnya sapi, kambing, dan gajah.'},
+ {q:'Hewan yang berkembang biak dengan cara bertelur disebut ...',o:['Vivipar','Ovovivipar','Ovipar','Herbivora'],a:2,x:'Ovipar artinya bertelur. Contohnya ayam, bebek, ular, dan katak.'},
+ {q:'Kucing termasuk kelompok hewan ...',o:['Mamalia','Reptil','Unggas'],a:0,x:'Kucing berambut, melahirkan, dan menyusui anaknya, jadi termasuk mamalia.'},
+ {q:'Hewan yang bernapas dengan insang adalah ...',o:['Katak dewasa','Ikan mas','Bebek','Kupu-kupu'],a:1,x:'Ikan bernapas dengan insang untuk mengambil oksigen dari air.'},
+ {q:'Anak katak yang hidup di air disebut ...',o:['Pedet','Cempe','Berudu'],a:2,x:'Anak katak disebut berudu atau kecebong. Anak sapi disebut pedet dan anak kambing disebut cempe.'},
+ {q:'Tempat hidup bebek adalah ...',o:['Gurun pasir','Kolam dan sungai','Puncak gunung'],a:1,x:'Bebek berkaki selaput sehingga pandai berenang di kolam, sawah, dan sungai.'},
+ {q:'Hewan pemakan tumbuhan dan daging disebut ...',o:['Omnivora','Herbivora','Karnivora'],a:0,x:'Omnivora memakan keduanya. Contohnya ayam dan bebek.'},
+ {q:'Katak termasuk hewan ...',o:['Reptil','Mamalia','Amfibi','Serangga'],a:2,x:'Katak hidup di dua alam, yaitu di air dan di darat, jadi disebut amfibi.'},
+ {q:'Ciri khas gajah yang tidak dimiliki hewan lain adalah ...',o:['Paruh pipih','Belalai','Sirip'],a:1,x:'Gajah memakai belalai untuk mengambil makanan, minum, dan mencium bau.'},
+ {q:'Kupu-kupu memiliki kaki sebanyak ...',o:['Empat','Enam','Delapan'],a:1,x:'Semua serangga, termasuk kupu-kupu, berkaki enam.'}
+];
+var qi=0,score=0,wrong=[],done=false;
+function renderQuiz(){
+  var el=$('quiz');
+  if(qi>=Q.length){
+    var st=score>=9?'★★★':score>=7?'★★':score>=5?'★':'';
+    var msg=score>=9?'Hebat sekali! Kamu ahli hewan.':score>=7?'Bagus! Sedikit lagi sempurna.':score>=5?'Lumayan. Baca materinya lagi, lalu coba kuis lagi.':'Ayo belajar lagi. Buka menu Kenali Hewan, lalu coba lagi.';
+    el.innerHTML='<div class="result"><h2>Kuis selesai</h2><div class="score">'+score+'<span style="font-size:32px">/10</span></div><div class="stars" aria-hidden="true">'+st+'</div><p><b>'+msg+'</b></p>'+
+     (wrong.length?'<p style="margin-bottom:0;font-weight:800">Soal yang perlu dipelajari lagi:</p><ul>'+wrong.map(function(i){return '<li>'+esc(Q[i].q)+' <b>'+esc(Q[i].o[Q[i].a])+'</b></li>'}).join('')+'</ul>':'<p>Semua jawabanmu benar.</p>')+
+     '<button class="next" id="again">Main lagi</button></div>';
+    $('again').addEventListener('click',function(){qi=0;score=0;wrong=[];renderQuiz();});
+    return;
+  }
+  var q=Q[qi]; done=false;
+  el.innerHTML='<div class="qmeta"><span>Soal '+(qi+1)+' dari 10</span><span>Skor: '+score+'</span></div><div class="bar"><i style="width:'+(qi/10*100)+'%"></i></div>'+
+   '<div class="q"><h2>'+esc(q.q)+'</h2><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'"><span class="l">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div><div id="fb"></div></div>';
+  el.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    if(done) return; done=true;
+    var i=+b.dataset.i, ok=i===q.a;
+    if(ok) score++; else wrong.push(qi);
+    el.querySelectorAll('.opt').forEach(function(x,k){x.disabled=true; if(k===q.a) x.classList.add('ok'); else if(k===i) x.classList.add('no');});
+    $('fb').innerHTML='<div class="fb"><b>'+(ok?'Benar!':'Belum tepat.')+'</b> '+esc(q.x)+'</div><button class="next" id="nx">'+(qi===Q.length-1?'Lihat nilai':'Soal berikutnya')+'</button>';
+    $('nx').focus();
+    $('nx').addEventListener('click',function(){qi++;renderQuiz();window.scrollTo(0,0);});
+  })});
+}
+
+renderFilter();renderCards();renderModes();renderGroups();renderQuiz();
+function renderHome(){
+  $('parade').innerHTML=['Kucing','Gajah','Singa','Katak','Kupu-kupu','Ikan Mas'].map(function(n){return '<span>'+ART[n]+'</span>'}).join('');
+  var T=[['kenali','Kenali Hewan','Ciri-ciri, tempat hidup, dan makanan','Kucing','--coral'],
+         ['kelompok','Pengelompokan','Herbivora, ovipar, dan kelompok lain','Sapi','--sky'],
+         ['kuis','Kuis 10 Soal','Uji pemahamanmu','Burung Hantu','--sun'],
+         ['cara','Cara Pakai','Petunjuk untuk siswa dan guru','Lebah','--green']];
+  $('tiles').innerHTML=T.map(function(t){return '<button class="tile" type="button" data-v="'+t[0]+'" style="--c:'+col(t[4])+'"><span class="ti" aria-hidden="true">'+ART[t[3]]+'</span><b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small></button>'}).join('');
+  $('tiles').querySelectorAll('.tile').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v);window.scrollTo(0,0);})});
+  $('play').addEventListener('click',function(){show('kenali');window.scrollTo(0,0);});
+}
+renderHome();
+show(location.hash.slice(1)||'mulai');
+</script>
+
+</body></html>
